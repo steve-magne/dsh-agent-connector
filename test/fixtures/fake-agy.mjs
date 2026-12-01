@@ -15,6 +15,22 @@ import { createInterface } from "node:readline";
 const args = process.argv.slice(2);
 const mode = process.env.FAKE_AGY_MODE ?? "success";
 
+function readStdin() {
+	return new Promise((resolve) => {
+		if (process.stdin.isTTY) {
+			resolve("");
+			return;
+		}
+		let data = "";
+		process.stdin.setEncoding("utf8");
+		process.stdin.on("data", (chunk) => {
+			data += chunk;
+		});
+		process.stdin.on("end", () => resolve(data));
+		process.stdin.on("error", () => resolve(data));
+	});
+}
+
 if (args.includes("--version")) {
 	console.log("1.5.21");
 	process.exit(0);
@@ -30,7 +46,23 @@ if (args[0] === "models") {
 	process.exit(0);
 }
 
-if (args[0] === "acp") {
+if (args[0] === "acp" && args.includes("--login")) {
+	process.stdout.write(
+		"Open this link in a browser to log in with Google:\n\n" +
+			"  https://accounts.google.com/o/oauth2/auth?access_type=offline&fake=1\n\n" +
+			"Then paste the authorization code, or the full URL of the page you land on, and press Enter:\n",
+	);
+	const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
+	rl.once("line", (line) => {
+		const value = line.trim();
+		if (mode === "login_fail" || value === "bad") {
+			process.stderr.write("Error: invalid authorization code\n");
+			process.exit(1);
+		}
+		process.stdout.write("Successfully signed in.\n");
+		process.exit(0);
+	});
+} else if (args[0] === "acp") {
 	if (mode === "auth_fail") {
 		process.stderr.write("Error: Please sign in via `agy acp --login`\n");
 		process.exit(1);
@@ -284,7 +316,7 @@ if (args[0] === "acp") {
 		const found = args.find((a) => a.startsWith(prefix));
 		return found ? found.slice(prefix.length) : undefined;
 	};
-	const prompt = flagVal("-p=") ?? "";
+	const prompt = flagVal("-p=") ?? (await readStdin());
 	const convId = flagVal("--conversation=") ?? "agy-ndjson-100";
 	const agyMode = flagVal("--mode=") ?? "accept-edits";
 	const effort = flagVal("--effort=") ?? "default";

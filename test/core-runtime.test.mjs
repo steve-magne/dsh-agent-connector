@@ -91,6 +91,17 @@ test("normalizeConfig and resolveEffectivePermissionPolicy enforce bypass ceilin
 	);
 	const permissive = normalizeConfig({ allowBypassPolicy: true });
 	assert.equal(resolveEffectivePermissionPolicy("bypass", permissive), "bypass");
+
+	const defaults = normalizeConfig({});
+	assert.equal(defaults.antigravityMode, "auto");
+	assert.equal(defaults.antigravitySandbox, true);
+	assert.equal(defaults.forwardSystem, undefined);
+	assert.equal(defaults.modelContextWindow, 1_000_000);
+	assert.equal(defaults.modelTimeoutMs, 600_000);
+	assert.throws(
+		() => normalizeConfig({ antigravityMode: "holodeck" }),
+		(err) => err.code === "INVALID_ARGUMENT",
+	);
 });
 
 test("contracts helpers normalize versions and assert capabilities", () => {

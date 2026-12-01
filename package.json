@@ -1,13 +1,15 @@
 {
   "name": "@dsh-plugins/agent-connector",
-  "version": "0.1.0",
-  "description": "DeepSeek Harness plugin: connect, orchestrate, and stream external AI coding agents (Google Antigravity / Gemini CLI with Google AI Pro, Claude Code, Codex CLI, OpenCode) using native user authentication",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness plugin: connect a Google account from Settings and use the models it serves (Google Antigravity CLI `agy`) directly in the chat model picker",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
     "deepseek",
     "cordis",
     "agent-connector",
+    "llm-provider",
+    "google-models",
     "gemini",
     "google-ai-pro",
     "antigravity",
@@ -56,6 +58,6 @@
   },
   "scripts": {
     "test": "node --test test/*.test.mjs && node test/client-check.mjs",
-    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/core/*.js && node --check lib/runtime/*.js && node --check lib/adapters/*.js && node --check lib/dsh/*.js"
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/core/*.js && node --check lib/runtime/*.js && node --check lib/adapters/*.js && node --check lib/auth/*.js && node --check lib/llm/*.js && node --check lib/dsh/*.js"
   }
 }

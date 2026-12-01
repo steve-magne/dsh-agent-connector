@@ -1,0 +1,61 @@
+{
+  "name": "@dsh-plugins/agent-connector",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: connect, orchestrate, and stream external AI coding agents (Google Antigravity / Gemini CLI with Google AI Pro, Claude Code, Codex CLI, OpenCode) using native user authentication",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "cordis",
+    "agent-connector",
+    "gemini",
+    "google-ai-pro",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "opencode",
+    "acp"
+  ],
+  "homepage": "https://github.com/steve-magne/dsh-agent-connector#readme",
+  "bugs": {
+    "url": "https://github.com/steve-magne/dsh-agent-connector/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/steve-magne/dsh-agent-connector.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Steve Magne",
+    "url": "https://github.com/steve-magne"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs && node test/client-check.mjs",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/core/*.js && node --check lib/runtime/*.js && node --check lib/adapters/*.js && node --check lib/dsh/*.js"
+  }
+}

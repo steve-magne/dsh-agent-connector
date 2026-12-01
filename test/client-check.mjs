@@ -96,6 +96,14 @@ assert.equal(registeredEntries[0].options.id, "agent-connector");
 assert.equal(typeof registeredEntries[0].component, "function");
 assert.ok(sandbox.appendedStyle);
 assert.match(sandbox.appendedStyle.textContent, /\.ac-panel\{/);
+assert.doesNotMatch(
+	sandbox.appendedStyle.textContent,
+	/--dsw-alias-fill-l[12]/,
+	"must not rely on undefined --dsw-alias-fill-l1/l2 tokens that fall back to dark colors in light mode",
+);
+assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-card-fill/);
+assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-button-elevated-fill/);
+assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-bg-base/);
 
 console.log("client-bundle contract OK:");
 console.log("  - registers under id @dsh-plugins/agent-connector");

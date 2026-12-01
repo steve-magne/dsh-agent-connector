@@ -110,9 +110,15 @@ assert.ok(sandbox.appendedStyle);
 assert.match(sandbox.appendedStyle.textContent, /\.ac-settings\{/);
 assert.match(sandbox.appendedStyle.textContent, /\.ac-card\{/);
 assert.match(sandbox.appendedStyle.textContent, /\.ac-input\{/);
-assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-fill-l0/);
-assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-fill-l1/);
-assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-border-l1/);
+assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-settings-card-fill/);
+assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-settings-card-stroke/);
+assert.match(sandbox.appendedStyle.textContent, /--dsw-alias-button-floating-fill/);
+assert.match(sandbox.appendedStyle.textContent, /--dsw-specific-input-major/);
+assert.doesNotMatch(
+	sandbox.appendedStyle.textContent,
+	/--dsw-alias-fill-l[01]/,
+	"non-existent --dsw-alias-fill-l0/l1 tokens cause dark-on-light contrast bugs",
+);
 assert.doesNotMatch(
 	sandbox.appendedStyle.textContent,
 	/\.ac-panel|\.ac-toggle/,
